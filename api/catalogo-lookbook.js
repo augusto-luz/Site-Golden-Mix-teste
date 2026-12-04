@@ -4,7 +4,7 @@
 //
 // GET /api/catalogo-lookbook                      -> todas as peças
 // GET /api/catalogo-lookbook?categoria=aneis      -> só uma categoria
-// GET /api/catalogo-lookbook?categoria=exclusivas -> só as Peças Exclusivas (marcadas no admin)
+// GET /api/catalogo-lookbook?categoria=exclusivas -> só as Nova coleção (marcadas no admin)
 // GET /api/catalogo-lookbook?download=1           -> força o download
 
 const { sql } = require('@vercel/postgres');
@@ -518,7 +518,7 @@ async function buscarProdutos(categoria) {
 }
 
 function rotuloCategoria(cat) {
-  if (cat === 'exclusivas') return 'Peças Exclusivas';
+  if (cat === 'exclusivas') return 'Nova coleção';
   return CATEGORIA_LABELS[cat] || (cat ? String(cat).charAt(0).toUpperCase() + String(cat).slice(1) : 'Outros');
 }
 
@@ -532,7 +532,7 @@ function linkWhatsApp(p, fotoUrl, siteBase) {
   const ref = String(p.id != null ? p.id : '').padStart(4, '0');
   const linhas = [
     'Olá! Vi no catálogo da Golden Mix Semijoias e tenho interesse nesta peça:',
-    '*' + (p.nome || '') + '*' + (p.exclusivo === true ? ' — Peça Exclusiva' : '') + ' (Ref: ' + ref + ')',
+    '*' + (p.nome || '') + '*' + (p.exclusivo === true ? ' — Nova coleção' : '') + ' (Ref: ' + ref + ')',
     'Valor: ' + formatarPreco(p.preco)
   ];
   if (fotoUrl && /^https?:\/\//i.test(fotoUrl)) linhas.push('Foto: ' + fotoUrl);
@@ -572,7 +572,7 @@ function agruparPorCategoria(produtos) {
   });
 }
 
-// Catálogo de Peças Exclusivas: uma única coleção, com as peças ordenadas por categoria e nome.
+// Catálogo de Nova coleção: uma única coleção, com as peças ordenadas por categoria e nome.
 function agruparExclusivas(produtos) {
   const porCategoria = agruparPorCategoria(produtos);
   const todas = [];
@@ -582,7 +582,7 @@ function agruparExclusivas(produtos) {
     if (g.menorPreco != null && g.menorPreco < menor) menor = g.menorPreco;
   });
   if (!todas.length) return [];
-  return [{ categoria: 'exclusivas', rotulo: 'Peças Exclusivas', produtos: todas, menorPreco: menor === Infinity ? null : menor }];
+  return [{ categoria: 'exclusivas', rotulo: 'Nova coleção', produtos: todas, menorPreco: menor === Infinity ? null : menor }];
 }
 
 function fotosDoProduto(p) {
@@ -767,7 +767,7 @@ function paginaFotoCheia(doc, F, buf, logo, opcoes) {
     doc.text('Toque na foto de uma peça para pedir pelo WhatsApp.', 36, H - 112, { width: W - 72, lineBreak: false });
   } else {
     rotulo(doc, F, opcoes.sobretitulo || 'Coleção', 36, H - 270, { tam: 11, esp: 7, cor: corTexto, fonte: F.sansLight });
-    // Títulos longos (ex.: "Peças Exclusivas") diminuem para caber na largura da página
+    // Títulos longos (ex.: "Nova coleção") diminuem para caber na largura da página
     const tamTitulo = Math.max(40, Math.min(96, Math.floor((W - 70) / (String(opcoes.titulo || '').length * 0.46))));
     doc.font(F.serifLight).fontSize(tamTitulo).fillColor(corTexto);
     doc.text(opcoes.titulo, 30, H - 250, { width: W - 60, lineBreak: false });
@@ -816,10 +816,10 @@ function paginaIndice(doc, F, grupos, paginaInicial) {
   rotulo(doc, F, 'goldenmixsemijoias  ·  Manaus/AM', 0, H - 56, { w: W, align: 'center', esp: 4, tam: 8, cor: CORES.inkSoft, fonte: F.sans });
 }
 
-// Selo "Exclusiva" (pílula escura com borda dourada e letras em itálico), no canto da foto principal.
+// Selo "Nova coleção" (pílula escura com borda dourada e letras em itálico), no canto da foto principal.
 function seloExclusiva(doc, F, x, y) {
   seguro(function () {
-    const w = 88;
+    const w = 108;
     const h = 22;
     doc.save();
     doc.roundedRect(x, y, w, h, h / 2).fill('#241b12');
@@ -830,7 +830,7 @@ function seloExclusiva(doc, F, x, y) {
     doc.polygon([x + 14, y + 7], [x + 18, y + 11], [x + 14, y + 15], [x + 10, y + 11]).fill(CORES.gold);
     doc.restore();
     doc.font(F.serifItalic).fontSize(13).fillColor(CORES.goldLight);
-    doc.text('Exclusiva', x + 25, y + 4, { lineBreak: false });
+    doc.text('Nova coleção', x + 25, y + 4, { lineBreak: false });
   });
 }
 
@@ -844,7 +844,7 @@ function paginaProduto(doc, F, item, grupo, numeroPagina, siteBase) {
   sombraDeTexto(doc, 0, 80, true);
   seguro(function () { doc.link(0, 0, W, MAIN_H, linkWhatsApp(p, item.fotos[0], siteBase)); });
 
-  // No catálogo de exclusivas o grupo é "Peças Exclusivas"; aí mostramos a categoria real de cada peça.
+  // No catálogo de exclusivas o grupo é "Nova coleção"; aí mostramos a categoria real de cada peça.
   const rotuloTopo = grupo.categoria === 'exclusivas' ? rotuloCategoria(p.categoria) : grupo.rotulo;
   rotulo(doc, F, rotuloTopo, 20, 24, { tam: 8.5, esp: 4, cor: '#ffffff', fonte: F.sansMedium });
   if (p.exclusivo === true) seloExclusiva(doc, F, 20, 44);
@@ -1070,7 +1070,7 @@ module.exports = async function handler(req, res) {
       doc.font(F.serifLight).fontSize(54).fillColor(CORES.ink);
       doc.text('Em breve', 0, 340, { width: W, align: 'center' });
       doc.font(F.sansLight).fontSize(12).fillColor(CORES.inkSoft);
-      doc.text(soExclusivas ? 'Nenhuma peça exclusiva cadastrada no momento.' : 'Nenhuma peça cadastrada nesta categoria no momento.', 0, 410, { width: W, align: 'center' });
+      doc.text(soExclusivas ? 'Nenhuma peça da nova coleção cadastrada no momento.' : 'Nenhuma peça cadastrada nesta categoria no momento.', 0, 410, { width: W, align: 'center' });
       doc.end();
       const bufferVazio = await pdfPronto;
       res.setHeader('Content-Type', 'application/pdf');

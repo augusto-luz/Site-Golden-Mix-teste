@@ -94,16 +94,16 @@ Criei um catálogo em PDF gerado **na hora** (não é um arquivo fixo que fica d
 - As fontes do PDF são as fontes padrão embutidas no gerador (uma serifada e uma sem serifa, no mesmo espírito da Cormorant Garamond + Jost do site), já que não é possível embutir arquivos de fonte de terceiros sem aumentar a complexidade do projeto. As cores, o logo e a estrutura visual seguem fielmente a identidade da Golden Mix.
 - Para catálogos com muitas peças (o "todas as coleções" pode passar de 20 páginas), o download das fotos é feito em lotes paralelos com um limite de tempo — se sobrar pouco tempo de execução, as últimas fotos da lista podem não entrar a tempo (aparecem com a moldura lisa), mas o catálogo sempre termina de ser gerado. Se isso acontecer com frequência, considere o plano Pro da Vercel (mais tempo de execução) ou fotos hospedadas em um serviço mais rápido (Imgur/Postimages costumam responder mais rápido que alguns links de marketplace).
 
-## ✨ Peças Exclusivas
+## ✨ Nova coleção
 
-No painel admin, o formulário de peça tem a caixinha **"Peça exclusiva Golden Mix"** (ao cadastrar ou editar). Na lista de peças, o botão **Tornar exclusiva / Tirar exclusiva** faz o mesmo em um clique, e a opção **"Mostrar só as peças exclusivas"** filtra a lista.
+No painel admin, o formulário de peça tem a caixinha **"Nova coleção Golden Mix"** (ao cadastrar ou editar). Na lista de peças, o botão **Adicionar à nova coleção / Tirar da nova coleção** faz o mesmo em um clique, e a opção **"Mostrar só a nova coleção"** filtra a lista.
 
 - A peça **continua na sua categoria** (anel, colar etc.); a exclusividade é só uma marcação extra no banco (coluna `exclusivo`, criada automaticamente na primeira chamada da API). Desmarcar devolve a peça ao normal, sem perder nada.
-- No site, a peça ganha o selo **"Exclusiva"**, uma moldura dourada no card e aparece também no filtro **Peças Exclusivas** da página de produtos.
-- A página de produtos mostra o **banner "Peças Exclusivas"**; a foto de fundo é trocada em *Banners do site → Peças Exclusivas* (use uma imagem horizontal, ex.: 1600×600). Sem foto, aparece o fundo escuro com os aros dourados.
-- A home ganha uma faixa escura com até 4 peças exclusivas e o botão que leva à página de produtos já filtrada (`produtos.html#exclusivas`).
+- No site, a peça ganha o selo **"Nova coleção"**, uma moldura dourada no card e aparece também no filtro **Nova coleção** da página de produtos.
+- A página de produtos mostra o **banner "Nova coleção"**; a foto de fundo é trocada em *Banners do site → Nova coleção* (use uma imagem horizontal, ex.: 1600×600). Sem foto, aparece o fundo escuro com os aros dourados.
+- A home ganha uma faixa escura com até 4 peças da nova coleção e o botão que leva à página de produtos já filtrada (`produtos.html#exclusivas`).
 - Se **nenhuma** peça estiver marcada, o filtro, o banner e a faixa da home ficam ocultos automaticamente.
-- **Catálogo em PDF só das exclusivas:** no admin, em *Catálogo em PDF*, escolha **Peças Exclusivas** (visualizar, baixar ou copiar o link para o WhatsApp). No site, com o filtro "Peças Exclusivas" ativo, o botão "Baixar catálogo em PDF" baixa essa versão. O endereço é `/api/catalogo?categoria=exclusivas`. As peças marcadas também ganham o selo "Exclusiva" nas páginas do catálogo completo.
+- **Catálogo em PDF só da nova coleção:** no admin, em *Catálogo em PDF*, escolha **Nova coleção** (visualizar, baixar ou copiar o link para o WhatsApp). No site, com o filtro "Nova coleção" ativo, o botão "Baixar catálogo em PDF" baixa essa versão. O endereço é `/api/catalogo?categoria=exclusivas`. As peças marcadas também ganham o selo "Nova coleção" nas páginas do catálogo completo.
 
 ## 🗂️ Peças agrupadas por categoria no admin
 

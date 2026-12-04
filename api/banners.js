@@ -18,7 +18,7 @@ const SLOTS = [
   { slot: 'hero', label: 'Banner principal (topo da home)', hasProductFields: false },
   { slot: 'promo', label: 'Banner promocional — Coleção Conjuntos', hasProductFields: false },
   { slot: 'about', label: 'Imagem da seção "Sobre a Golden Mix"', hasProductFields: false },
-  { slot: 'exclusivas', label: 'Banner — Peças Exclusivas (página de produtos) · use imagem horizontal, ex.: 1600×600', hasProductFields: false },
+  { slot: 'exclusivas', label: 'Banner — Nova coleção (página de produtos) · use imagem horizontal, ex.: 1600×600', hasProductFields: false },
   { slot: 'favorito-1', label: 'Destaque 1', hasProductFields: true, defTitulo: 'Anel Solitário Cravejado', defCategoria: 'aneis', defPreco: 49.90 },
   { slot: 'favorito-2', label: 'Destaque 2', hasProductFields: true, defTitulo: 'Colar Ponto de Luz', defCategoria: 'colares', defPreco: 64.90 },
   { slot: 'favorito-3', label: 'Destaque 3', hasProductFields: true, defTitulo: 'Brinco Argola Texturizada', defCategoria: 'brincos', defPreco: 39.90 },

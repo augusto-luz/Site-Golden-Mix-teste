@@ -776,14 +776,14 @@ body.nav-open .mobile-nav{ display:flex; }
 
 
 /* ============================================================
-   PEÇAS EXCLUSIVAS
+   NOVA COLEÇÃO
    Marcação feita no painel admin. A peça continua na sua categoria
-   e ganha: selo "Exclusiva", moldura de joalheria, filtro próprio,
+   e ganha: selo "Nova coleção", moldura de joalheria, filtro próprio,
    banner na página de produtos e faixa de destaque na home.
    ============================================================ */
 .chip[hidden], .exclusivas-banner[hidden], .exclusivas-home[hidden]{ display:none !important; }
 
-/* ---------- selo "Exclusiva" (pílula escura, letras em degradê dourado) ---------- */
+/* ---------- selo "Nova coleção" (pílula escura, letras em degradê dourado) ---------- */
 .selo-exclusivo{
   position:absolute; top:-8px; left:-8px; z-index:3;
   display:inline-flex; align-items:center; gap:7px;
@@ -834,7 +834,7 @@ body.nav-open .mobile-nav{ display:flex; }
   box-shadow: 0 0 0 4px var(--white), 0 0 0 5px var(--gold), 0 16px 30px -18px rgba(138,94,34,.75);
 }
 .product-card.produto-exclusivo .cat-label::after{
-  content: " · exclusiva";
+  content: " · nova coleção";
   color: var(--gold-deep);
   font-family: var(--font-display);
   font-style: italic; font-size: .95rem;
@@ -842,7 +842,7 @@ body.nav-open .mobile-nav{ display:flex; }
 }
 .product-card.produto-exclusivo:hover{ box-shadow: 0 26px 52px -26px rgba(138,94,34,.75); }
 
-/* ---------- botão de filtro "Peças Exclusivas" ---------- */
+/* ---------- botão de filtro "Nova coleção" ---------- */
 .chip.chip-exclusivas{
   display: inline-flex; align-items: center; gap: 9px;
   background: linear-gradient(135deg, #2b2016, #241b12);

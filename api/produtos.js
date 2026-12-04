@@ -2,7 +2,7 @@
 // Endpoint CRUD de produtos — Vercel Serverless Function + Neon (via @vercel/postgres)
 //
 // GET    /api/produtos        -> lista todos os produtos (público, usado no site)
-// GET    /api/produtos?exclusivo=1 -> lista só as Peças Exclusivas (público)
+// GET    /api/produtos?exclusivo=1 -> lista só as Nova coleção (público)
 // POST   /api/produtos        -> cria produto (exige senha admin)
 // PUT    /api/produtos        -> atualiza produto (exige senha admin, precisa de "id" no body)
 // DELETE /api/produtos?id=1   -> remove produto (exige senha admin)
@@ -36,7 +36,7 @@ async function garantirTabela() {
   // (quem já tinha o site no ar antes de o produto ter 3 fotos).
   await sql`ALTER TABLE produtos ADD COLUMN IF NOT EXISTS imagem_url_2 TEXT DEFAULT '';`;
   await sql`ALTER TABLE produtos ADD COLUMN IF NOT EXISTS imagem_url_3 TEXT DEFAULT '';`;
-  // Peças Exclusivas: marcação independente da categoria (a peça continua na categoria original).
+  // Nova coleção: marcação independente da categoria (a peça continua na categoria original).
   await sql`ALTER TABLE produtos ADD COLUMN IF NOT EXISTS exclusivo BOOLEAN NOT NULL DEFAULT false;`;
   tabelaVerificada = true;
 }

@@ -142,11 +142,11 @@ function renderProductGroups(lista) {
       return `
         <tr>
           <td><img src="${fotoSegura}" alt="${nomeSeguro}"></td>
-          <td><strong>${nomeSeguro}</strong>${p.exclusivo ? '<span class="badge-exclusiva">Exclusiva</span>' : ''}${extras ? `<br><small style="color:var(--ink-soft)">+${extras} foto${extras > 1 ? 's' : ''}</small>` : ''}</td>
+          <td><strong>${nomeSeguro}</strong>${p.exclusivo ? '<span class="badge-exclusiva">Nova coleção</span>' : ''}${extras ? `<br><small style="color:var(--ink-soft)">+${extras} foto${extras > 1 ? 's' : ''}</small>` : ''}</td>
           <td>R$ ${escapeHtml(parseFloat(p.preco).toFixed(2))}</td>
           <td class="actions">
             <button class="btn-edit" onclick="editProduct(${Number(p.id) || 0})">Editar</button>
-            <button class="btn-exclusiva ${p.exclusivo ? 'ativa' : ''}" onclick="toggleExclusivo(${Number(p.id) || 0})">${p.exclusivo ? 'Tirar exclusiva' : 'Tornar exclusiva'}</button>
+            <button class="btn-exclusiva ${p.exclusivo ? 'ativa' : ''}" onclick="toggleExclusivo(${Number(p.id) || 0})">${p.exclusivo ? 'Tirar da nova coleção' : 'Adicionar à nova coleção'}</button>
             <button class="btn-delete" onclick="deleteProduct(${Number(p.id) || 0})">Excluir</button>
           </td>
         </tr>
@@ -271,8 +271,8 @@ function editProduct(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Marca/desmarca a peça como exclusiva direto da lista (sem abrir o formulário).
-// A categoria original da peça nunca muda — a exclusividade é só uma marcação extra.
+// Marca/desmarca a peça como nova coleção direto da lista (sem abrir o formulário).
+// A categoria original da peça nunca muda — a marcação de nova coleção é só uma marcação extra.
 async function toggleExclusivo(id) {
   const p = localProducts.find(prod => prod.id === id);
   if (!p) return;
@@ -507,10 +507,10 @@ function initCatalogo() {
     select.appendChild(opt);
   });
 
-  // Catálogo só com as Peças Exclusivas (peças marcadas no formulário). Fica logo após "Todas as coleções".
+  // Catálogo só com as Nova coleção (peças marcadas no formulário). Fica logo após "Todas as coleções".
   const optExclusivas = document.createElement('option');
   optExclusivas.value = 'exclusivas';
-  optExclusivas.textContent = 'Peças Exclusivas';
+  optExclusivas.textContent = 'Nova coleção';
   select.insertBefore(optExclusivas, select.children[1] || null);
 
   const msgEl = document.getElementById('catalogo-msg');

@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var btnCatalogo = document.getElementById('btn-catalogo-pdf');
     if (!btnCatalogo) return;
     var url = '/api/catalogo?download=1';
-    // Inclusive "exclusivas": o catálogo em PDF tem versão só com as Peças Exclusivas.
+    // Inclusive "exclusivas": o catálogo em PDF tem versão só com as Nova coleção.
     if (filter && filter !== 'todos') url += '&categoria=' + encodeURIComponent(filter);
     btnCatalogo.setAttribute('href', url);
   }
@@ -251,14 +251,14 @@ document.addEventListener('DOMContentLoaded', function () {
      data-products-source="db". A home (index.html) mantém sua vitrine estática
      com peças em destaque escolhidas manualmente — isso é intencional. */
   /* ---- Montagem de um card de produto vindo do banco ----
-     Usada na página de produtos e na faixa "Peças Exclusivas" da home. Usa exatamente
+     Usada na página de produtos e na faixa "Nova coleção" da home. Usa exatamente
      as mesmas classes do card estático (.product-card, .product-art, .cat-label,
      .product-price) para manter o layout idêntico. Todo texto passa por escapeHtml
      e as fotos por sanitizeImgUrl. */
   var SELO_EXCLUSIVO_HTML =
-    '<span class="selo-exclusivo" aria-label="Peça exclusiva">' +
+    '<span class="selo-exclusivo" aria-label="Nova coleção">' +
       '<span class="selo-gema" aria-hidden="true"></span>' +
-      '<span class="selo-texto">Exclusiva</span>' +
+      '<span class="selo-texto">Nova coleção</span>' +
     '</span>';
 
   function montarCardProduto(p, baseLink) {
@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var fotos = [p.imagem_url, p.imagem_url_2, p.imagem_url_3].filter(Boolean).map(sanitizeImgUrl).filter(Boolean);
     var nomeSeguro = escapeHtml(p.nome);
-    var nomeWhats = escapeHtml(p.nome + (exclusivo ? ' (Peça Exclusiva)' : ''));
+    var nomeWhats = escapeHtml(p.nome + (exclusivo ? ' (Nova coleção)' : ''));
     var categoriaSegura = escapeHtml(CATEGORIA_LABELS[p.categoria] || p.categoria);
 
     var pontosHtml = '';
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function () {
           containerGrid.appendChild(montarCardProduto(p, location.origin + location.pathname));
         });
 
-        // Peças Exclusivas: filtro e banner só aparecem se houver ao menos uma peça marcada
+        // Nova coleção: filtro e banner só aparecem se houver ao menos uma peça marcada
         var temExclusivas = produtos.some(function (p) { return p.exclusivo === true; });
         var chipEx = document.querySelector('.chip[data-filter="exclusivas"]');
         var bannerEx = document.getElementById('exclusivas');
@@ -364,7 +364,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   carregarVitrineBanco();
 
-  /* ---- Faixa "Peças Exclusivas" da home ----
+  /* ---- Faixa "Nova coleção" da home ----
      Fica oculta; só aparece se houver peças marcadas como exclusivas no painel admin. */
   async function carregarExclusivasHome() {
     var secao = document.getElementById('exclusivas-home');
